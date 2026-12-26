@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/coin_test.gd" id="1_test_script"]
+[ext_resource type="Script" path="res://scripts/items/coin_spawner.gd" id="2_spawner_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_piggy"]
+radius = 14.0
+
+[node name="CoinTest" type="Node2D"]
+script = ExtResource("1_test_script")
+
+[node name="CoinSpawner" type="Node2D" parent="."]
+script = ExtResource("2_spawner_script")
+default_respawn_time = 5.0
+
+[node name="Piggy" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(368, 304)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piggy"]
+shape = SubResource("CircleShape2D_piggy")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="HudLayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 44.0
+text = "Wallet: 0 | Recogidas: 0/16"
